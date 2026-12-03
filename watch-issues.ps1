@@ -4,8 +4,20 @@ param(
 
 $ErrorActionPreference = "Stop"
 
-# Ensure tracking labels exist in the repo (silently skips if already created)
-# Ensure tracking labels exist in the repo
+# Ensure Playwright temporary artifacts are ignored before any branch or commit runs
+$GitIgnorePath = ".gitignore"
+$RequiredIgnores = @("desktop.png", "mobile.png", ".playwright-mcp/")
+if (-not (Test-Path $GitIgnorePath)) {
+    New-Item -Path $GitIgnorePath -ItemType File -Force | Out-Null
+}
+$ExistingIgnore = Get-Content -Path $GitIgnorePath -ErrorAction SilentlyContinue
+foreach ($Pattern in $RequiredIgnores) {
+    if ($ExistingIgnore -notcontains $Pattern) {
+        Add-Content -Path $GitIgnorePath -Value $Pattern
+    }
+}
+
+# Ensure tracking labels exist in the repo (using --force avoids errors when already present)
 gh label create "agent-in-progress" --color "FBCA04" --description "OpenCode is working on this issue" --force 2>$null | Out-Null
 gh label create "agent-done" --color "0E8A16" --description "OpenCode opened a PR for this issue" --force 2>$null | Out-Null
 
@@ -30,29 +42,33 @@ while ($true) {
         }
         else {
             $IssueNum = $TargetIssue.number
-            $IssueTitle = $TargetIssue.title
-            $IssueBody = $TargetIssue.body
+            $IssueTitle = [string]$TargetIssue.title
+            $IssueBody = [string]$TargetIssue.body
             $Branch = "opencode/issue-$IssueNum"
 
-            Write-Host "[$(Get-Date -Format 'HH:mm:ss')] Found Issue #$IssueNum`: $IssueTitle" -ForegroundColor Green
+            Write-Host "[$(Get-Date -Format 'HH:mm:ss')] Found Issue #${IssueNum}: $IssueTitle" -ForegroundColor Green
 
             # Claim the issue immediately so the next loop doesn't duplicate work
             gh issue edit $IssueNum --add-label "agent-in-progress" | Out-Null
-            gh issue comment $IssueNum --body "🤖 OpenCode picked up this task and is working on branch ``$Branch``..." | Out-Null
+            gh issue comment $IssueNum --body "[Agent] OpenCode picked up this task and is working on branch ``$Branch``..." | Out-Null
 
             # 1. Start clean from main on an issue-specific branch
             git checkout main
             git pull origin main
             git checkout -B $Branch
 
+            # Clean up any leftover Playwright temp files from previous runs
+            Remove-Item -Path "desktop.png", "mobile.png", ".playwright-mcp" -Recurse -Force -ErrorAction SilentlyContinue
+
             # 2. Start local sandbox server in the background
             $ServerProcess = Start-Process -FilePath "python" -ArgumentList "-m", "http.server", "8080", "--directory", "." -PassThru -WindowStyle Hidden
             Start-Sleep -Seconds 2
 
+            $CleanTitle = ($IssueTitle -replace "(?i)@agent", "").Trim()
+            $CleanBody = ($IssueBody -replace "(?i)@agent", "").Trim()
+
             try {
                 # Build prompt from the entire issue (strip the '@agent' trigger word)
-                $CleanTitle = ($IssueTitle -replace "(?i)@agent", "").Trim()
-                $CleanBody = ($IssueBody -replace "(?i)@agent", "").Trim()
                 $FullPrompt = @"
 Implement the following GitHub Issue (#$IssueNum):
 Title: $CleanTitle
@@ -61,36 +77,46 @@ $CleanBody
 
 After editing the files, open http://localhost:8080/index.html using Playwright MCP, inspect both desktop and mobile layouts, and fix any visual or functional issues.
 "@
-                opencode run $FullPrompt
+                opencode run --print-logs $FullPrompt
             }
             finally {
-                if ($ServerProcess -and !$ServerProcess.HasExited) {
+                if ($ServerProcess -and -not $ServerProcess.HasExited) {
                     Stop-Process -Id $ServerProcess.Id -Force
                 }
+                Remove-Item -Path "desktop.png", "mobile.png", ".playwright-mcp" -Recurse -Force -ErrorAction SilentlyContinue
             }
 
             # 3. Commit, push, and create PR linked to the issue
             $Changes = git status --porcelain
             if ([string]::IsNullOrWhiteSpace($Changes)) {
-                gh issue comment $IssueNum --body "⚠️ OpenCode finished running, but no file changes were generated." | Out-Null
+                gh issue comment $IssueNum --body "[Warning] OpenCode finished running, but no file changes were generated." | Out-Null
                 gh issue edit $IssueNum --remove-label "agent-in-progress" --add-label "agent-done" | Out-Null
             }
             else {
-                $ShortTitle = if ($CleanTitle.Length -gt 60) { $CleanTitle.Substring(0, 60) } else { $CleanTitle }
+                # Strip quotes and normalize whitespace so PowerShell arguments never split
+                $SafeTitle = (($CleanTitle -replace '"', "'") -replace "\s+", " ").Trim()
+                if ([string]::IsNullOrWhiteSpace($SafeTitle)) {
+                    $SafeTitle = "Update site for issue #$IssueNum"
+                }
+                $ShortTitle = if ($SafeTitle.Length -gt 60) { $SafeTitle.Substring(0, 60).Trim() } else { $SafeTitle }
+
+                $CommitMessage = "feat(site): $ShortTitle (fixes #$IssueNum)"
+                $PrTitle = "Fix #${IssueNum}: $ShortTitle"
+                $PrBody = "Automated implementation for #${IssueNum}.`n`nCloses #${IssueNum}"
 
                 git add -A
-                git commit -m "feat(site): $ShortTitle (fixes #$IssueNum)"
+                git commit -m $CommitMessage
                 git push -u origin $Branch --force
 
                 $PrUrl = gh pr create `
                     --base main `
                     --head $Branch `
-                    --title "Fix #$IssueNum`: $ShortTitle" `
-                    --body "Automated implementation for #$IssueNum.`n`nCloses #$IssueNum"
+                    --title $PrTitle `
+                    --body $PrBody
 
                 # Mark issue done and post the PR link directly on the issue
                 gh issue edit $IssueNum --remove-label "agent-in-progress" --add-label "agent-done" | Out-Null
-                gh issue comment $IssueNum --body "✅ Pull Request created and ready for review: $PrUrl" | Out-Null
+                gh issue comment $IssueNum --body "[Done] Pull Request created and ready for review: $PrUrl" | Out-Null
                 Write-Host "[$(Get-Date -Format 'HH:mm:ss')] PR created: $PrUrl" -ForegroundColor Cyan
             }
 
