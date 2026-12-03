@@ -6,3 +6,11 @@ menuButton?.addEventListener('click', () => {
   menuButton.setAttribute('aria-expanded', String(isOpen));
   menuButton.firstChild.textContent = isOpen ? 'Close ' : 'Menu ';
 });
+
+navigation?.addEventListener('click', () => {
+  if (!navigation.classList.contains('is-open')) return;
+
+  navigation.classList.remove('is-open');
+  menuButton.setAttribute('aria-expanded', 'false');
+  menuButton.firstChild.textContent = 'Menu ';
+});
