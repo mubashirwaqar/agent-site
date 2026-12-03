@@ -3,95 +3,91 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="A visual operating system for agentic workflows." />
-    <title>Relay / Agentic operations</title>
+    <meta name="description" content="SkyHop is an indoor trampoline park full of big-air fun, birthday parties, and play for every age." />
+    <title>SkyHop | Big Air. Bigger Smiles.</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="theme.css" />
   </head>
   <body>
-    <div class="page-noise"></div>
+    <div class="announcement">WEEKDAY WIN: 2 HOURS OF JUMP TIME FOR $22 <a href="#tickets">GRAB A PASS →</a></div>
     <header class="site-header">
-      <a class="brand" href="index.html" aria-label="Relay home"><span class="brand-mark"></span>RELAY</a>
+      <a class="brand" href="#top" aria-label="SkyHop home"><span class="brand-star">✦</span>SKY<span>HOP</span></a>
       <button class="menu-button" aria-expanded="false" aria-controls="primary-nav">Menu <span></span></button>
       <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
-        <a class="active" href="index.html">Overview</a>
-        <a href="workflow.html">Workflow</a>
-        <a href="agents.html">Agents</a>
-        <a class="nav-cta" href="workflow.html#run">Open workspace <span>↗</span></a>
+        <a href="#activities">Attractions</a>
+        <a href="#parties">Parties</a>
+        <a href="#visit">Plan a visit</a>
+        <a class="nav-cta" href="#tickets">Buy tickets <b>→</b></a>
       </nav>
     </header>
 
-    <main>
-      <section class="hero section-wrap">
-        <p class="eyebrow"><span class="pulse-dot"></span> Autonomous work, made legible</p>
-        <h1>Turn complex work<br />into <em>forward motion.</em></h1>
-        <div class="hero-bottom">
-          <p class="hero-copy">Relay is the shared control room for teams that use AI agents to investigate, decide, build, and learn in one continuous loop.</p>
-          <a class="text-link" href="workflow.html">Explore the system <span>→</span></a>
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><i></i> Niagara's happiest place to bounce</p>
+          <h1>Big air.<br /><em>Bigger smiles.</em></h1>
+          <p class="intro">An indoor playground where kids can climb, flip, zip, and laugh their way through an unforgettable day.</p>
+          <div class="hero-actions">
+            <a class="button button-yellow" href="#tickets">Get jump tickets <span>→</span></a>
+            <a class="play-link" href="#activities"><b>▶</b> See the fun</a>
+          </div>
         </div>
-        <div class="orbit-diagram" aria-hidden="true">
-          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-          <div class="diagram-core">R<span>/</span></div>
-          <div class="node node-research"><i></i>Research</div>
-          <div class="node node-build"><i></i>Build</div>
-          <div class="node node-review"><i></i>Review</div>
-          <div class="node node-learn"><i></i>Learn</div>
-          <div class="diagram-caption">LIVE SYSTEM MAP <span>04 AGENTS ACTIVE</span></div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="sunburst"></div>
+          <div class="cloud cloud-one"></div><div class="cloud cloud-two"></div>
+          <div class="ramp ramp-left"></div><div class="ramp ramp-right"></div>
+          <div class="trampoline"><span></span></div>
+          <div class="jumper"><div class="head"></div><div class="hair"></div><div class="body"></div><div class="arm arm-one"></div><div class="arm arm-two"></div><div class="leg leg-one"></div><div class="leg leg-two"></div></div>
+          <div class="burst burst-one">✦</div><div class="burst burst-two">✦</div>
+          <p class="art-sticker">LET'S<br />JUMP!</p>
         </div>
       </section>
 
-      <section class="signal-strip section-wrap">
-        <p>DESIGNED FOR MOMENTUM</p>
-        <div class="signal-line"></div>
-        <p>01 — CONTEXT</p><p>02 — ACTION</p><p>03 — SIGNAL</p>
-      </section>
+      <section class="ticker" aria-label="Park highlights"><span>JUMP</span><b>✦</b><span>CLIMB</span><b>✦</b><span>PARTY</span><b>✦</b><span>PLAY</span><b>✦</b><span>REPEAT</span><b>✦</b></section>
 
-      <section class="feature-grid section-wrap">
-        <div class="feature-intro">
-          <p class="eyebrow">A new operating rhythm</p>
-          <h2>Every agent knows<br />what happened <em>before.</em></h2>
+      <section class="activities section" id="activities">
+        <div class="section-heading">
+          <p class="eyebrow dark"><i></i> Find your favorite</p>
+          <h2>All kinds of <em>awesome.</em></h2>
+          <p>One ticket unlocks a whole park of wild ways to play.</p>
         </div>
-        <article class="feature-card card-amber">
-          <span class="feature-number">01</span>
-          <div class="glyph glyph-map">✦</div>
-          <h3>Shared context</h3>
-          <p>Briefs, decisions, and source material travel with the work, not around it.</p>
-          <a href="workflow.html#context">See the context layer <span>→</span></a>
-        </article>
-        <article class="feature-card card-lilac">
-          <span class="feature-number">02</span>
-          <div class="glyph glyph-steps"><b></b><b></b><b></b></div>
-          <h3>Visible handoffs</h3>
-          <p>Watch tasks change hands, evolve, and gain confidence across your workflow.</p>
-          <a href="agents.html">Meet the agents <span>→</span></a>
-        </article>
-        <article class="feature-card card-ink">
-          <span class="feature-number">03</span>
-          <div class="glyph glyph-signal">⌁</div>
-          <h3>Compounding insight</h3>
-          <p>Every run leaves a trail of reusable judgment for the next ambitious question.</p>
-          <a href="workflow.html#run">Follow a live run <span>→</span></a>
-        </article>
+        <div class="activity-grid">
+          <article class="activity-card card-purple"><div class="card-icon basket">⌁</div><p class="tag">01 / AIR ZONE</p><h3>Free Jump</h3><p>Wall-to-wall trampolines made for your biggest bounce.</p><a href="#tickets">Jump in <span>→</span></a></article>
+          <article class="activity-card card-yellow"><div class="card-icon climb">▲</div><p class="tag">02 / UP HIGH</p><h3>Sky Climb</h3><p>Take on colourful climbing walls at your own pace.</p><a href="#tickets">Climb on <span>→</span></a></article>
+          <article class="activity-card card-pink"><div class="card-icon dodge">●</div><p class="tag">03 / GAME ON</p><h3>Dodgeball</h3><p>Duck, dive, bounce and battle it out with friends.</p><a href="#tickets">Bring it <span>→</span></a></article>
+          <article class="activity-card card-blue"><div class="card-icon foam">✦</div><p class="tag">04 / SOFT LANDING</p><h3>Foam Zone</h3><p>Fly high, then make a splash in a sea of foam.</p><a href="#tickets">Take flight <span>→</span></a></article>
+        </div>
       </section>
 
-      <section class="quote-section section-wrap">
-        <p class="eyebrow">The relay effect</p>
-        <blockquote>“The goal is not to automate tasks. It’s to make <em>good judgment</em> move faster through the organization.”</blockquote>
-        <div class="quote-byline"><span>— A note from the field</span><span>ISSUE 01 / 2025</span></div>
+      <section class="party-section" id="parties">
+        <div class="party-art" aria-hidden="true"><div class="confetti c1"></div><div class="confetti c2"></div><div class="confetti c3"></div><div class="cake"><i></i><i></i><i></i><b></b></div><div class="party-balloon">!</div></div>
+        <div class="party-copy">
+          <p class="eyebrow"><i></i> Party like a pro</p>
+          <h2>The easiest<br /><em>birthday</em> ever.</h2>
+          <p>We bring the jump, the pizza, and the party room. You bring the birthday kid and the biggest crew they can dream up.</p>
+          <ul><li>90 minutes of jump time</li><li>Your own party host + room</li><li>Pizza, drinks, and all the cleanup</li></ul>
+          <a class="button button-pink" href="#visit">Plan a birthday <span>→</span></a>
+        </div>
       </section>
 
-      <section class="closing section-wrap">
-        <p class="eyebrow"><span class="pulse-dot"></span> Your turn to move</p>
-        <h2>Give the work<br />some <em>momentum.</em></h2>
-        <a class="round-link" href="workflow.html" aria-label="Explore workflow"><span>Explore<br />workflow</span> <b>↗</b></a>
+      <section class="tickets section" id="tickets">
+        <div class="ticket-heading"><p class="eyebrow dark"><i></i> Ready when you are</p><h2>Pick a pass.<br /><em>Make a day.</em></h2></div>
+        <div class="ticket-list">
+          <article><p class="tag">JUMP & PLAY</p><h3>One hour</h3><strong>$18</strong><p>Perfect for a quick blast of big-air fun.</p><a href="#visit">Select pass <span>→</span></a></article>
+          <article class="popular"><span class="popular-label">MOST POPULAR</span><p class="tag">MORE TO EXPLORE</p><h3>Two hours</h3><strong>$26</strong><p>More bouncing, more climbing, more smiles.</p><a href="#visit">Select pass <span>→</span></a></article>
+          <article><p class="tag">LITTLE HOPPERS</p><h3>Toddler time</h3><strong>$12</strong><p>Weekday mornings for kids 5 and under.</p><a href="#visit">Select pass <span>→</span></a></article>
+        </div>
+      </section>
+
+      <section class="visit" id="visit">
+        <div><p class="eyebrow"><i></i> Come on over</p><h2>Find your<br /><em>happy place.</em></h2></div>
+        <div class="visit-details"><p><b>SKYHOP NIAGARA</b><br />456 Jump Street, Niagara Falls, ON</p><p><b>OPEN TODAY</b><br />10:00 AM - 8:00 PM</p><a class="button button-yellow" href="mailto:hello@skyhop.example">Get directions <span>↗</span></a></div>
       </section>
     </main>
-
-    <footer class="site-footer section-wrap"><a class="brand" href="index.html"><span class="brand-mark"></span>RELAY</a><p>Workflow intelligence for people who make things.</p><p>© 2025 RELAY SYSTEMS</p></footer>
+    <footer><a class="brand" href="#top"><span class="brand-star">✦</span>SKY<span>HOP</span></a><p>Big air. Bigger smiles.</p><p>© 2026 SKYHOP INDOOR PARK</p></footer>
     <script src="site.js"></script>
   </body>
 </html>
