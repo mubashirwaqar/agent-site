@@ -5,8 +5,9 @@ param(
 $ErrorActionPreference = "Stop"
 
 # Ensure tracking labels exist in the repo (silently skips if already created)
-gh label create "agent-in-progress" --color "FBCA04" --description "OpenCode is working on this issue" 2>$null | Out-Null
-gh label create "agent-done" --color "0E8A16" --description "OpenCode opened a PR for this issue" 2>$null | Out-Null
+# Ensure tracking labels exist in the repo
+gh label create "agent-in-progress" --color "FBCA04" --description "OpenCode is working on this issue" --force 2>$null | Out-Null
+gh label create "agent-done" --color "0E8A16" --description "OpenCode opened a PR for this issue" --force 2>$null | Out-Null
 
 Write-Host "Watching GitHub issues for '@agent' every $PollIntervalSeconds seconds... (Press Ctrl+C to stop)" -ForegroundColor Cyan
 
